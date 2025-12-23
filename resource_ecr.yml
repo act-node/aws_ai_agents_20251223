@@ -1,0 +1,14 @@
+  Resources:
+    # ECRリポジトリ
+    ECRRepository:
+      Type: AWS::ECR::Repository
+      Properties:
+        RepositoryName: ${self:custom.ecrRepositoryName}
+        ImageScanningConfiguration:
+          ScanOnPush: true
+          
+  Outputs:
+    ECRRepositoryUri:
+      Value:
+        Fn::GetAtt: [ECRRepository, RepositoryUri]
+    

@@ -1,0 +1,8 @@
+Resources:
+  # 🟢 Custom Log Group cho Mimamori Agent
+  MimamoriLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: ${self:custom.mimamoriLogGroup}
+      RetentionInDays: 120   # 👈 4 tháng
+      LogGroupClass: STANDARD

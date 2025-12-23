@@ -1,0 +1,64 @@
+service: bedrock-agent-service
+frameworkVersion: '<4'
+
+provider:
+  name: aws
+  runtime: python3.11
+  region: ${opt:region, 'ap-northeast-1'}
+  stage: ${opt:stage, 'dev'}
+  timeout: 300
+  memorySize: 512
+  environment:
+    PYTHONPATH: ./app
+    APPSYNC_GRAPHQL_ENDPOINT: ${cf:act-node-act-appsync1-${self:provider.stage}.${self:custom.stage.${self:provider.stage}.ACTAppSyncGraphQlApiUrl}}
+    APPSYNC_REGION: ${self:provider.region}
+    ENV_STATE: ${self:provider.stage}
+  
+  # IAM role permissions for Bedrock services
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - bedrock:*
+            - bedrock-runtime:*
+            - logs:CreateLogGroup
+            - logs:CreateLogStream
+            - logs:PutLogEvents
+            - s3:GetObject
+            - s3:PutObject
+            - lambda:InvokeFunction
+          Resource: "*"
+
+plugins:
+  - serverless-python-requirements
+  # - serverless-offline
+
+custom:
+  pythonRequirements:
+    dockerizePip: true
+    slim: true
+    strip: false
+    fileName: requirements.txt
+  
+  ecrRepositoryName: ${self:service}-${self:provider.stage}
+  agentRuntimeName: ${self:service}-${self:provider.stage}-runtime
+  mimamoriLogGroup: ${self:service}-${self:provider.stage}-mimamori-ai-agent
+
+  stage:
+    dev:
+      ACTAppSyncGraphQlApiUrl: 'DevACTAppSyncv124GraphQlApiUrl'
+    stg:
+      ACTAppSyncGraphQlApiUrl: 'StgACTAppSyncv124GraphQlApiUrl'
+    prod:
+      ACTAppSyncGraphQlApiUrl: 'ProdACTAppSyncv124GraphQlApiUrl'
+
+functions:
+  - ${file(./resource_lambda.yml)}
+
+resources:
+  - ${file(./resource_s3.yml)}
+  - ${file(./resource_iam.yml)}
+  - ${file(./resource_ecr.yml)}
+  - ${file(./resource_log_group.yml)}
+  - ${file(./resource_sqs.yml)}

@@ -1,0 +1,67 @@
+{
+  "activity": {
+    "id": "b819edb3-2ce0-42a4-bb00-ceb3d95762nf",
+    "type": "activity",
+    "c_code": 4100,
+    "c_name": "生体チェック",
+    "cid": 4150,
+    "name": "見守りAI",
+    "name_b": "見守りAI",
+    "record_panel": [
+      "select_with"
+    ],
+    "record_data": [
+      {
+        "name": "state"
+      }
+    ],
+    "value": 0,
+    "unit": "min",
+    "icon": "icon-ai-mimamori",
+    "color": "#7F8EA0"
+  },
+  
+  "images": [],
+  "memo": {
+    "state": "inactive",
+    "text": ""
+  },
+  "place": [],
+  "record_item": [
+    {
+        "type": "device",
+        "id": "705d0b37-7305-4ec0-976e-bab8acfd2nf",
+        "cid": null,
+        "c_code": "ai_mimamori_cam",
+        "c_name": "ai_mimamori_cam",
+        "name": "見守りAI",
+        "name_b": "見守りAI",
+        "value": null,
+        "unit": "min",
+        "record_panel": [
+            "select"
+        ],
+        "record_data": [
+            {
+            "data_name": null,
+            "name": "uid",
+            "value": 0,
+            "value_string": "",
+            "values": null,
+            "unit": null,
+            "c_code": null,
+            "cid": null
+            }
+        ],
+        "unit_price": null,
+        "device_index": null,
+        "place_index": null,
+        "index": null,
+        "currency": "円[JPY]",
+        "icon": "icon-ai-mimamori-cam",
+        "color": null,
+        "history": null,
+        "record_to_timestream": null
+  }
+  ]
+}

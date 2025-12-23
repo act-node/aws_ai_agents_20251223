@@ -1,0 +1,47 @@
+{
+ "gid": "b3b4b9a6-bfd1-4e4f-af60-08aac0eb1e29",
+ "id": "e7b17cf7-9f56-4420-b5fa-f30d42876fe7",
+ "collect_status": "completed",
+ "conversation_id": "93e77212-c624-4e56-ad43-fe01933fe772",
+ "createdAt": "2025-12-05T16:13:34.606191+00:00",
+ "requirement": {
+  "alert": [
+   {
+    "description": "暑さストレス率が 30% に上がった場合の 高レベルアラート"
+   }
+  ],
+  "cameras": [
+   {
+    "gid": "b3b4b9a6-bfd1-4e4f-af60-08aac0eb1e29",
+    "ai_cam_id": "329ef625-6dcb-47c4-814d-55d33333641f",
+    "display_name": "チキンフーズ V2 - (チキンフーズ)",
+    "key": "X8jq8KgZjD3UeM2Se9UBYP5S"
+   }
+  ],
+  "data_record": [
+   {
+    "description": "画面内の鶏の総数"
+   },
+   {
+    "description": "口を開けている（パンティング）鶏の数"
+   },
+   {
+    "description": "暑がっている鶏の割合（口を開けている鶏 ÷ 総数 × 100）"
+   }
+  ],
+  "monitoring_target": "鶏舎内の鶏の暑さストレス状態を監視。鶏が口を開けている行動（パンティング）を通じて暑がっている状態を検知し、全体の鶏に対する割合をもとに異常の有無を把握する。",
+  "notification_settings": [
+   {
+    "method": "email",
+    "urgencyLevel": "high"
+   }
+  ],
+  "title": "鶏舎暑さストレス監視システム",
+  "uid": "3d2610ad-fab3-4d7f-8a5c-9bfaf2b7ad99"
+ },
+ "status": "pending",
+ "time_s": "2025-12-05T16:13:34.606191+00:00",
+ "uid": "3d2610ad-fab3-4d7f-8a5c-9bfaf2b7ad99",
+ "updatedAt": "2025-12-05T16:22:04.594Z",
+ "updated_at": "2025-12-05T16:22:04.594Z"
+}

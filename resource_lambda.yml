@@ -1,0 +1,87 @@
+  ai_mimamori_chat:
+    handler: actions/mimamori_request_generate.handler
+    role: !GetAtt LambdaAIAgentsRole.Arn
+    timeout: 300
+    memorySize: 512
+    events:
+      - httpApi:
+          method: POST
+          path: /ai-mimamori-chat
+    environment:
+      APP_ENV: ${self:provider.stage}
+  
+  mimamori_analyse_preview:
+    handler: actions/mimamori_analyse_preview.handler
+    role: !GetAtt LambdaAIAgentsRole.Arn
+    timeout: 300
+    memorySize: 512
+    events:
+      - httpApi:
+          method: POST
+          path: /mimamori-analyse-preview
+    environment:
+      APP_ENV: ${self:provider.stage}
+  
+  interactive_gent_test:
+    handler: app/test_local.run
+    role: !GetAtt LambdaAIAgentsRole.Arn
+    timeout: 300
+    memorySize: 512
+    events:
+      - httpApi:
+          method: POST
+          path: /interactive-agent-test
+    environment:
+      APP_ENV: ${self:provider.stage}
+    
+  mimamori_analyse_test:
+    handler: app/mimamori_analyse_test.run
+    role: !GetAtt LambdaAIAgentsRole.Arn
+    timeout: 300
+    memorySize: 512
+    events:
+      - httpApi:
+          method: POST
+          path: /mimamori-analyse-test
+    environment:
+      APP_ENV: ${self:provider.stage}
+  
+  mimamori_analyse_preview_test:
+    handler: app/mimamori_analyse_preview_test.run
+    role: !GetAtt LambdaAIAgentsRole.Arn
+    timeout: 300
+    memorySize: 512
+    events:
+      - httpApi:
+          method: POST
+          path: /mimamori-analyse-preview-test
+    environment:
+      APP_ENV: ${self:provider.stage}
+    
+  test_s3:
+    handler: app/test_s3.main
+    role: !GetAtt LambdaAIAgentsRole.Arn
+    timeout: 300
+    memorySize: 512
+    events:
+      - httpApi:
+          method: POST
+          path: /test-s3
+    environment:
+      APP_ENV: ${self:provider.stage}
+  
+  mimamori_request_trigger:
+    handler: actions/mimamori_request_trigger.handler
+    role: !GetAtt LambdaAIAgentsRole.Arn
+    timeout: 300
+    memorySize: 512
+    events:
+      - sqs:
+          arn: !GetAtt AIAgentsS3AiImageQueue.Arn
+          batchSize: 1
+      - httpApi:
+          method: POST
+          path: /mimamori_request_trigger
+    environment:
+      APP_ENV: ${self:provider.stage}
+    

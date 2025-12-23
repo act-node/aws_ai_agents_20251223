@@ -1,0 +1,26 @@
+{
+  "type": "state",
+  "c_code": 700000000,
+  "c_name": {
+    "jp": "重さ",
+    "en": "Weight"
+  },
+  "cid": 700000010,
+  "name": {
+    "jp": "AI作成",
+    "en": "AI Create"
+  },
+  "record_panel": [
+    "input_value"
+  ],
+  "record_data": [],
+  "explain": "-",
+  "info": {},
+  "value": "",
+  "unit": "g",
+  "icon": "",
+  "color": "",
+  "data": "",
+  "region": "",
+  "farm_type": ""
+}

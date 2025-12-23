@@ -1,0 +1,12 @@
+node_modules/
+.serverless/
+**/dist/
+dist
+dist/
+.idea/
+
+app/.venv/
+app/__pycache__/
+app/**/__pycache__/
+
+.venv/

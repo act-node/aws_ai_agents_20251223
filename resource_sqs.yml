@@ -1,0 +1,40 @@
+Resources:
+  AIAgentsS3AiImageQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: ${self:provider.stage}_queue_ai_agents_s3_ai_image
+      VisibilityTimeout: 300
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt DLQAIAgentsS3AiImageQueue.Arn
+        maxReceiveCount: 1
+
+  DLQAIAgentsS3AiImageQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: ${self:provider.stage}_queue_ai_agents_s3_ai_image_dlq
+
+  AIAgentsS3AiImageQueuePolicyFromSns:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: "*"
+            Action: SQS:SendMessage
+            Resource: !GetAtt AIAgentsS3AiImageQueue.Arn
+            Condition:
+              ArnEquals:
+                aws:SourceArn: !Sub arn:aws:sns:${AWS::Region}:${AWS::AccountId}:${self:provider.stage}-S3AiImageTopic
+      Queues:
+        - !Ref AIAgentsS3AiImageQueue
+
+  S3AiImageToAIAgentsSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Sub arn:aws:sns:${AWS::Region}:${AWS::AccountId}:${self:provider.stage}-S3AiImageTopic
+      Protocol: sqs
+      Endpoint: !GetAtt AIAgentsS3AiImageQueue.Arn
+      RawMessageDelivery: true
+
